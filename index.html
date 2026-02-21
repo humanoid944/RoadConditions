@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RST Predictive Model</title>
+    <!-- Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    <div class="app-container fade-in-up">
+        <header>
+            <h1>Road Surface Temp</h1>
+            <p>METRo Energy Balance Model</p>
+        </header>
+        
+        <main>
+            <!-- Input Form / Glass Panel -->
+            <form id="prognosis-form" class="glass-panel">
+                <div class="input-group">
+                    <label for="zip-code">US Zip Code</label>
+                    <input type="text" id="zip-code" placeholder="e.g. 10001" required pattern="^\d{5}$" title="5 digit US ZIP Code">
+                </div>
+                
+                <div class="input-group">
+                    <label for="target-date">Target Date</label>
+                    <select id="target-date">
+                        <option value="today">Today</option>
+                        <option value="tomorrow">Tomorrow</option>
+                        <option value="day-after">Two Days From Now</option>
+                        <option value="custom">Custom Date</option>
+                    </select>
+                </div>
+
+                <div class="input-group hidden" id="custom-date-group">
+                    <label for="custom-date">Select Date</label>
+                    <input type="date" id="custom-date">
+                </div>
+                
+                <button type="submit" id="submit-btn" class="glow-on-hover">Run Prediction</button>
+                
+                <div id="loader" class="hidden">
+                    <div class="spinner"></div>
+                    <span id="loader-text">Fetching coordinates...</span>
+                </div>
+
+                <!-- Fail-Fast Error UI -->
+                <div id="error-message" class="error hidden"></div>
+            </form>
+
+            <!-- Results Panel -->
+            <section id="results-panel" class="glass-panel hidden">
+                <h2 class="result-title">Prediction Results</h2>
+                
+                <!-- Highlights -->
+                <div class="highlight-cards">
+                    <div class="stat-card" id="card-stick">
+                        <h3>Will Snow Stick?</h3>
+                        <div class="stick-indicator" id="stick-indicator">--</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Net Energy</h3>
+                        <div class="stat-value" id="net-energy-val">--</div>
+                        <div class="stat-unit">W/m²</div>
+                    </div>
+                </div>
+
+                <!-- Analysis Textual box -->
+                <div class="analysis-box">
+                    <h4>Analysis</h4>
+                    <p id="analysis-text">--</p>
+                </div>
+
+                <!-- Details Grid -->
+                <div class="details-grid">
+                    <div class="detail-item"><span>Target Date</span> <strong id="res-date"></strong></div>
+                    <div class="detail-item"><span>Zip Code</span> <strong id="res-zip"></strong></div>
+                    <div class="detail-item"><span>Air Temp</span> <strong id="res-temp"></strong></div>
+                    <div class="detail-item"><span>Precip Rate</span> <strong id="res-precip"></strong></div>
+                    <div class="detail-item"><span>Net Rad (Rn)</span> <strong id="res-rn"></strong></div>
+                    <div class="detail-item"><span>Sensible (H)</span> <strong id="res-h"></strong></div>
+                    <div class="detail-item"><span>Latent (Le)</span> <strong id="res-le"></strong></div>
+                    <div class="detail-item"><span>Ground (G)</span> <strong id="res-g"></strong></div>
+                    <div class="detail-item"><span>Precip (Qp)</span> <strong id="res-qp"></strong></div>
+                </div>
+                
+                <button id="reset-btn" class="outline-btn">New Query</button>
+            </section>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
